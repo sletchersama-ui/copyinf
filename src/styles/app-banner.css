@@ -1,0 +1,90 @@
+/* ===== APP DOWNLOAD BANNER ===== */
+.app-banner {
+  position: relative;
+  background: var(--color-banner-bg);
+  overflow: hidden;
+  padding: 50px 0;
+}
+
+.app-banner__bg-blur {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(80, 60, 40, 0.3) 0%, rgba(20, 20, 20, 0.8) 100%);
+  backdrop-filter: blur(20px);
+  z-index: 0;
+}
+
+.app-banner__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-banner__text h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  color: var(--color-white);
+  margin-bottom: 10px;
+}
+
+.app-banner__text p {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.app-banner__store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-black);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 10px 24px;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.app-banner__store-btn:hover {
+  border-color: var(--color-white);
+}
+
+.app-banner__store-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.app-banner__store-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-banner__store-label small {
+  font-size: 10px;
+  opacity: 0.8;
+  line-height: 1;
+}
+
+.app-banner__store-label span {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .app-banner__inner {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+    padding: 0 20px;
+  }
+}

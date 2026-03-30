@@ -1,0 +1,185 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform, background-color;
+}
+
+.navbar.visible {
+  transform: translateY(0);
+}
+
+.navbar.transparent {
+  background-color: transparent;
+}
+
+.navbar.solid {
+  background-color: var(--color-white);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.navbar__inner {
+  max-width: var(--max-width-page);
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+/* Logo */
+.navbar__logo {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  transition: color var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.navbar.transparent .navbar__logo {
+  color: var(--color-white);
+}
+
+.navbar.solid .navbar__logo {
+  color: var(--color-black);
+}
+
+/* Nav Links */
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.navbar.transparent .navbar__link {
+  color: var(--color-white);
+}
+
+.navbar.solid .navbar__link {
+  color: var(--color-black);
+}
+
+.navbar__link:hover {
+  opacity: 0.7;
+}
+
+.navbar__chevron {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 10px;
+}
+
+/* Actions */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.navbar__login {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.navbar.transparent .navbar__login {
+  color: var(--color-white);
+}
+
+.navbar.solid .navbar__login {
+  color: var(--color-black);
+}
+
+.navbar__login:hover {
+  opacity: 0.7;
+}
+
+.navbar__signup {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.navbar.transparent .navbar__signup {
+  color: var(--color-white);
+  border: 1px solid var(--color-white);
+  background: transparent;
+}
+
+.navbar.solid .navbar__signup {
+  color: var(--color-black);
+  border: 1px solid var(--color-black);
+  background: transparent;
+}
+
+.navbar__signup:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.navbar__icon-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.navbar__icon-btn:hover {
+  opacity: 0.7;
+}
+
+.navbar.transparent .navbar__icon-btn svg {
+  stroke: var(--color-white);
+}
+
+.navbar.solid .navbar__icon-btn svg {
+  stroke: var(--color-black);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar__inner {
+    padding: 0 20px;
+  }
+
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar__login {
+    display: none;
+  }
+
+  .navbar__logo {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:shopmy.us)",
+      "Bash(npm create:*)",
+      "Bash(npx --yes create-vite@latest shopmy-clone --template react)",
+      "Bash(mv shopmy-clone/* shopmy-clone/.* .)",
+      "Bash(rm -rf shopmy-clone)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+/* ===== INFINITE MARQUEE ===== */
+.marquee {
+  overflow: hidden;
+  padding: 20px 0;
+  background: var(--color-white);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+  will-change: transform;
+}
+
+.marquee__content {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  font-family: var(--font-serif);
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-style: italic;
+  color: var(--color-black);
+  white-space: nowrap;
+  padding: 0 24px;
+  opacity: 0.45;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.marquee__separator {
+  margin-left: 24px;
+  opacity: 0.3;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Pause on hover */
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
